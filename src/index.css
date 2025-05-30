@@ -1,69 +1,70 @@
 @import "tailwindcss";
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+/* :root {
+  --light-background:#FFF5E1;
+  --dark-background:#2A2A72;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+} */
+* {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer and Edge */
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+*::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
 }
-a:hover {
-  color: #535bf2;
+
+@theme {
+  --color-light-bg: #fff5e1;
+  --color-dark-bg: #2a2a72;
+  --color-light-main-icon: #9d4edd;
+  --color-dark-main-icon: #ffb627;
+  --color-light-card-bg: #d6c6e1;
+  --color-dark-card-bg: #fff5e1;
+  --color-input-bg: #fff9ed;
+  --color-input-border: #9d4edd;
+  --color-input-text: #9d4edd;
+  --color-submit-bg: #9d4edd;
+  --color-msg-text: #1c1c1c;
+  --color-placeholder: rgba(28, 28, 28, 0.5);
+  --color-unread-msg: #2a2a72;
+  --color-read-msg: rgba(28, 28, 28, 0.7);
+  --color-dark-unread-msg-bg: #ffb627;
+  --color-light-chat-page-bg: rgba(214, 198, 225, 0.5);
+  --color-dark-chat-page-bg: rgba(255, 245, 225, 0.5);
+
+  --color-light-send-msg: #B39DDB;
+  --color-light-recive-msg: #FFF8DC;
+
+  --color-dark-send-msg: #E1BEE7;
+  --color-dark-recive-msg: #FFD580;
+
+  --color-text-msg-dark: #1E1E1E;
+  --color-text-msg-light: #2A2A2A;
+  --color-text-msg-meta-dark: #555555;
+  --color-text-msg-meta-light: #888888;
+
+
+  --font-main: "Kavoon", serif;
+  --font-msg: "Lato", sans-serif;
 }
 
 body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
+  margin-top: 0;
+  margin-bottom: 0;
+  margin: auto;
   min-height: 100vh;
 }
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+body #root {
+  height: 100vh;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
+.all_inputs {
+  @apply bg-input-bg w-full text-lg p-1 px-2 rounded-xl border-1 border-input-border focus:border-1 focus:border-input-border focus:outline-none text-placeholder;
 }
-button:hover {
-  border-color: #646cff;
+.recive-msg{
+  @apply bg-light-recive-msg dark:bg-dark-recive-msg p-2 rounded-xl max-w-l;
 }
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+.send-msg{
+  @apply bg-light-send-msg dark:bg-dark-send-msg  px-2 py-1 rounded-xl self-end max-w-l
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
-}
