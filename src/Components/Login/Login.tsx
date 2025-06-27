@@ -1,9 +1,33 @@
-import React from 'react'
+import * as Yup from "yup";
+import DynamicForm from "../DynamicForm/DynamicForm";
+import { useDynamicForm } from "../../Hooks/useDynamicForm";
 
 export default function Login() {
+
+    const fields = [
+    { name: "email", type: "email" },
+    {name : "password" , type:"password"}
+  ];
+
+  const links = [
+    {name:"SignUp" ,path:"/"},
+    {name:"Forget Password?" ,path:"/"}
+  ];
+
+  const validationSchema = Yup.object({
+    email: Yup.string().email("Invalid email").required("Email is required"),
+    password: Yup.string().required("password is required").min(8,"password must be more than 8 char"),
+  });
+
+  const { formik, submitResult } = useDynamicForm({
+    fields,
+    validationSchema,
+    apiEndpoint: "http://localhost:8000/api/contact",
+  });
+
   return (
-    <div>
-      
-    </div>
-  )
+    <>
+      <DynamicForm formik={formik} fields={fields} submitResult={submitResult} formLabel={"Login"} links={links} />
+    </>
+  );
 }

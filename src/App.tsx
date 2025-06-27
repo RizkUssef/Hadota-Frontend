@@ -8,19 +8,49 @@ import Layout from "./Components/Layout/Layout";
 import React from "react";
 import Chats from "./Components/Chats/Chats";
 import ChatPage from "./Components/ChatPage/ChatPage";
-import ChatContent from "./Components/ChatContent/ChatContent";
+// import ChatContent from "./Components/ChatContent/ChatContent";
+import Profile from "./Components/Profile/Profile";
+import AuthLayout from "./Components/Auth/AuthLayout";
+import ForgetPassword from "./Components/ForgetPassword/ForgetPassword";
+import ResetPassword from "./Components/ResetPassword/ResetPassword";
+import OTP from "./Components/OTP/OTP";
+import NewChat from "./Components/NewChat/NewChat";
+import NewGroup from "./Components/NewGroup/NewGroup";
+import EditProfile from "./Components/EditProfile/EditProfile";
+import Settings from "./Components/Settings/Settings";
 
 const router = createBrowserRouter([
   {
     path: "/",
+    element:<AuthLayout/>,
+    children:[
+      { path: "/", element: <Login />,index:true },
+      { path: "/register", element: <Register /> },
+      { path: "/forget password", element: <ForgetPassword /> },
+      { path: "/reset password", element: <ResetPassword /> },
+      { path: "/otp", element: <OTP /> },
+    ]
+  },
+  {
+    path: "/p",
     element: <Layout />,
     children: [
-      { path: "login", element: <Login /> },
-      { path: "register", element: <Register /> },
-      { path: "chats", element: <Chats />,children :[
-        {path:"loka", element:<ChatPage/>},
-        {path:"ko", element:<ChatContent/>},
-      ] },
+      { path: "profile", element: <Profile /> },
+      { path: "new chat", element: <NewChat /> },
+      { path: "new Group", element: <NewGroup /> },
+      { path: "edit profile", element: <EditProfile /> },
+      { path: "settings", element: <Settings /> },
+
+      {
+        path: "chats",
+        element: <Chats />,
+        children: [
+          { index: true, element: <ChatPage /> },
+          { path: "groups", element: <ChatPage /> },
+          { path: "blocked", element: <ChatPage /> },
+          { path: "archive", element: <ChatPage /> },
+        ],
+      },
     ],
   },
 ]);

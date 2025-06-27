@@ -7,7 +7,7 @@ export default function Layout() {
   return (
     <div className="px-10 bg-light-bg dark:bg-dark-bg h-full ">
       <Logo />
-      <div className="h-full pt-25 flex justify-baseline gap-7 items-center">
+      <div className="h-full pt-25 flex justify-baseline gap-7 items-center ">
         <Sidebar />
         <Outlet />
       </div>

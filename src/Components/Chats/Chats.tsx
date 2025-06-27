@@ -2,11 +2,14 @@ import React from "react";
 import chat1 from "../../assets/chat1.png";
 import chat2 from "../../assets/chat2.png";
 import { Link, Outlet } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 export default function Chats() {
+  const {activeTab} = useSelector((state) => state.chat);
   return (
     <>
-      <div className="font-msg flex flex-col gap-8 dark:bg-dark-card-bg bg-light-card-bg px-5 py-8 rounded-4xl h-full mb-10">
+      <div className="font-msg flex flex-col gap-3 dark:bg-dark-card-bg bg-light-card-bg px-5 py-4 rounded-4xl h-full mb-10">
+        <h1 className="text-2xl font-main text-unread-msg">{activeTab}</h1>
         <input
           className="all_inputs"
           type="text"
@@ -15,7 +18,7 @@ export default function Chats() {
           placeholder="Search for Cahts"
         />
         <div className="flex flex-col justify-between items-center gap-5 overflow-x-hidden overflow-y-scroll">
-          <Link to={"/"}>
+          <Link to={"user"}>
             <div className="flex justify-between items-center gap-5">
               <img className="w-15 rounded-full" src={chat1} alt="chat user" />
               <div className="flex ">
@@ -38,7 +41,7 @@ export default function Chats() {
               </div>
             </div>
           </Link>
-          <Link to={"/"}>
+          <Link to={"user"}>
             <div className="flex justify-between items-center gap-5">
               <img className="w-15 rounded-full" src={chat2} alt="chat user" />
               <div className="flex ">

@@ -1,9 +1,4 @@
 @import "tailwindcss";
-/* :root {
-  --light-background:#FFF5E1;
-  --dark-background:#2A2A72;
-
-} */
 * {
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* Internet Explorer and Edge */
@@ -22,10 +17,13 @@
   --color-dark-card-bg: #fff5e1;
   --color-input-bg: #fff9ed;
   --color-input-border: #9d4edd;
-  --color-input-text: #9d4edd;
+  --color-input-text: #rgb(28, 28, 28);
   --color-submit-bg: #9d4edd;
+  --color-submit-text: #F9F9F9;
+  --color-error-text: #8E4E4E;
   --color-msg-text: #1c1c1c;
   --color-placeholder: rgba(28, 28, 28, 0.5);
+  /* --color-placeholder: rgba(28, 28, 28, 0.5); */
   --color-unread-msg: #2a2a72;
   --color-read-msg: rgba(28, 28, 28, 0.7);
   --color-dark-unread-msg-bg: #ffb627;
@@ -59,12 +57,18 @@ body #root {
 }
 
 .all_inputs {
-  @apply bg-input-bg w-full text-lg p-1 px-2 rounded-xl border-1 border-input-border focus:border-1 focus:border-input-border focus:outline-none text-placeholder;
+  @apply bg-input-bg w-full text-lg p-1 px-2 rounded-xl border-1 border-input-border focus:border-1 focus:border-input-border focus:outline-none text-input-text;
+}
+.error_msg{
+  @apply text-error-text font-msg;
+}
+.submit_btn{
+
 }
 .recive-msg{
-  @apply bg-light-recive-msg dark:bg-dark-recive-msg p-2 rounded-xl max-w-l;
+  @apply bg-light-recive-msg dark:bg-dark-recive-msg p-2 rounded-xl max-w-lg;
 }
 .send-msg{
-  @apply bg-light-send-msg dark:bg-dark-send-msg  px-2 py-1 rounded-xl self-end max-w-l
+  @apply bg-light-send-msg dark:bg-dark-send-msg  px-2 py-1 rounded-xl self-end;
 }
 

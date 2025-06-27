@@ -1,10 +1,14 @@
 import { configureStore, Store } from "@reduxjs/toolkit";
-import counterReducer from "./CounterSlice";
+import chatReducer from "./ChatSlice";
+// import counterReducer from "./CounterSlice";
 
-const store:Store = configureStore({
-    reducer: {
-        counter: counterReducer,
-    },
+
+
+const store: Store = configureStore({
+  reducer: {
+    // counter: counterReducer,
+    chat: chatReducer,
+  },
 });
 
 export default store;
