@@ -25,14 +25,15 @@ const router = createBrowserRouter([
     element:<AuthLayout/>,
     children:[
       { path: "/", element: <Login />,index:true },
-      { path: "/register", element: <Register /> },
+      { path: "/login", element: <Login />},
+      { path: "/sign up", element: <Register /> },
       { path: "/forget password", element: <ForgetPassword /> },
       { path: "/reset password", element: <ResetPassword /> },
       { path: "/otp", element: <OTP /> },
     ]
   },
   {
-    path: "/p",
+    path: "/hadota",
     element: <Layout />,
     children: [
       { path: "profile", element: <Profile /> },
@@ -40,7 +41,6 @@ const router = createBrowserRouter([
       { path: "new Group", element: <NewGroup /> },
       { path: "edit profile", element: <EditProfile /> },
       { path: "settings", element: <Settings /> },
-
       {
         path: "chats",
         element: <Chats />,

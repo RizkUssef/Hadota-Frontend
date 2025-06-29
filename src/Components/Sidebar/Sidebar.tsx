@@ -19,7 +19,7 @@ export default function Sidebar() {
           <FaUser />
         </Link>
         <Link
-          to={"/chats"}
+          to={"/hadota/chats"}
           onClick={() => {
             disp(setActiveTab("Chats"));
           }}
@@ -28,7 +28,7 @@ export default function Sidebar() {
           <HiMiniChatBubbleLeftRight />
         </Link>
         <Link
-          to={"/chats/groups"}
+          to={"/hadota/chats/groups"}
           onClick={() => {
             disp(setActiveTab("Groups"));
           }}
@@ -37,18 +37,18 @@ export default function Sidebar() {
           <HiMiniUserGroup />
         </Link>
         <Link
-          to={"/chats/blocked"}
+          to={"/hadota/chats/blocked"}
           onClick={() => {
             disp(setActiveTab("Blocked"));
           }}
         >
           <MdBlock />
         </Link>
-        <Link to={"/new chat"}>
+        <Link to={"/hadota/new chat"}>
           <RiChatNewFill />
         </Link>
         <Link
-          to={"/chats/archive"}
+          to={"/hadota/chats/archive"}
           onClick={() => {
             disp(setActiveTab("Archived"));
           }}
@@ -57,7 +57,7 @@ export default function Sidebar() {
         </Link>
       </div>
       <div className="text-light-main-icon text-2xl mb-10 flex flex-col space-y-7 dark:text-dark-main-icon">
-        <Link to={"/setting"}>
+        <Link to={"/hadota/settings"}>
           <IoSettings />
         </Link>
         <Link to={"/logout"}>

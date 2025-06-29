@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin "daisyui";
 * {
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* Internet Explorer and Edge */
@@ -11,13 +12,15 @@
 @theme {
   --color-light-bg: #fff5e1;
   --color-dark-bg: #2a2a72;
+  --color-dark-alpha: rgba(42, 42, 114,0.3);
   --color-light-main-icon: #9d4edd;
   --color-dark-main-icon: #ffb627;
   --color-light-card-bg: #d6c6e1;
   --color-dark-card-bg: #fff5e1;
   --color-input-bg: #fff9ed;
   --color-input-border: #9d4edd;
-  --color-input-text: #rgb(28, 28, 28);
+  --color-input-border-alhpa: rgba(157, 78, 221,0.3);
+  --color-input-text: rgb(28, 28, 28);
   --color-submit-bg: #9d4edd;
   --color-submit-text: #F9F9F9;
   --color-error-text: #8E4E4E;
@@ -51,9 +54,11 @@ body {
   margin-bottom: 0;
   margin: auto;
   min-height: 100vh;
+  
 }
 body #root {
   height: 100vh;
+  /* color: rgba(42, 42, 114,0.3); */
 }
 
 .all_inputs {

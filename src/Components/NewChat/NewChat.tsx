@@ -29,7 +29,7 @@ export default function NewChat() {
       <div className="w-full flex flex-col min-h-screen items-start justify-start gap-16 mt-10">
         <div className="w-3/4 mx-auto dark:text-dark-main-icon text-dark-bg text-4xl font-bold font-main flex justify-between">
           <h1 className="">New Chat</h1>
-          <Link to={"/p/new group"}>
+          <Link to={"/hadota/new group"}>
             {/* <FaUserPlus /> */}
             <MdGroupAdd />
           </Link>

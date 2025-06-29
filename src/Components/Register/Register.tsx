@@ -11,7 +11,7 @@ export default function Register() {
   ];
 
   const links = [
-    {name:"Already has account login?" ,path:"/"},
+    {name:"Already has account login?" ,path:"/login"},
   ];
 
   const validationSchema = Yup.object({

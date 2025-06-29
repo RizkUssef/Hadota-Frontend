@@ -10,8 +10,8 @@ export default function Login() {
   ];
 
   const links = [
-    {name:"SignUp" ,path:"/"},
-    {name:"Forget Password?" ,path:"/"}
+    {name:"SignUp" ,path:"/sign up"},
+    {name:"Forget Password?" ,path:"/forget password"}
   ];
 
   const validationSchema = Yup.object({
