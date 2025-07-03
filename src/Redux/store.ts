@@ -1,15 +1,19 @@
 import { configureStore, Store } from "@reduxjs/toolkit";
 import chatReducer from "./ChatSlice";
 import themeReducer from "./ThemeSlice";
-// import counterReducer from "./CounterSlice";
+import tknReducer from "./TknSlice";
+import submitResultReducer from "./SubmitResultSlice";
+import isExpiredReducer from "./TknSlice";
 
 
 
 const store: Store = configureStore({
   reducer: {
-    // counter: counterReducer,
     chat: chatReducer,
     theme: themeReducer,
+    tkn: tknReducer,
+    submitResult: submitResultReducer,
+    isExpired: isExpiredReducer,
   },
 });
 

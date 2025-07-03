@@ -1,15 +1,37 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { FormikProvider, Form, Field, ErrorMessage } from "formik";
 import { Link } from "react-router-dom";
+// import { useState, CSSProperties } from "react";
+import { BounceLoader } from "react-spinners";
+import { ToastContainer, toast } from "react-toastify";
+import { useSelector } from "react-redux";
+
 
 export default function DynamicForm({
   formik,
   fields,
-  submitResult,
+  // submitResult,
   formLabel,
   links,
-  children
+  children,
 }) {
+  const submitResult = useSelector((state:any) => state.submitResult.submitResult);
+  // const didMount = useRef(false);
+  // const tkn = useSelector((state:any) => state.tkn.tkn);
+  useEffect(() => {
+      // if (!didMount.current) {
+      //   didMount.current = true;
+      //   return;
+      // }
+    if (submitResult?.success) {
+      toast.success(`${submitResult.data.message}`, {
+        position: "top-center",
+      });
+    } else if (submitResult?.error) {
+      toast.error(` ${submitResult.error}`);
+    }
+  }, [submitResult]);
+  
   return (
     <div className="grid gap-10 place-items-center w-full">
       <FormikProvider value={formik}>
@@ -74,21 +96,12 @@ export default function DynamicForm({
             type="submit"
             disabled={formik.isSubmitting}
           >
-            {formik.isSubmitting ? "Submitting..." : "Submit"}
+            {formik.isSubmitting ? (
+              <BounceLoader color={"#d6c5e0"} size={25} />
+            ) : (
+              "Submit"
+            )}
           </button>
-
-          {submitResult && (
-            <div
-              style={{
-                marginTop: "1rem",
-                color: submitResult.success ? "green" : "red",
-              }}
-            >
-              {submitResult.success
-                ? "Form submitted successfully!"
-                : `Error: ${submitResult.error}`}
-            </div>
-          )}
         </Form>
         {/* </div> */}
       </FormikProvider>

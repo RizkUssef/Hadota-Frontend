@@ -9,7 +9,7 @@ const ThemeSlice = createSlice({
         setTheme :(state,action) =>{
             state.theme = action.payload;
         }
-    }
+    },
 });
 
 export const { setTheme } = ThemeSlice.actions;

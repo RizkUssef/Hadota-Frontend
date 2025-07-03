@@ -18,23 +18,29 @@ import NewChat from "./Components/NewChat/NewChat";
 import NewGroup from "./Components/NewGroup/NewGroup";
 import EditProfile from "./Components/EditProfile/EditProfile";
 import Settings from "./Components/Settings/Settings";
+import { ToastContainer } from "react-toastify";
+import Guard from "./Components/Guard/Guard";
 
 const router = createBrowserRouter([
   {
     path: "/",
-    element:<AuthLayout/>,
-    children:[
-      { path: "/", element: <Login />,index:true },
-      { path: "/login", element: <Login />},
+    element: <AuthLayout />,
+    children: [
+      { path: "/", element: <Login />, index: true },
+      { path: "/login", element: <Login /> },
       { path: "/sign up", element: <Register /> },
       { path: "/forget password", element: <ForgetPassword /> },
       { path: "/reset password", element: <ResetPassword /> },
       { path: "/otp", element: <OTP /> },
-    ]
+    ],
   },
   {
     path: "/hadota",
-    element: <Layout />,
+    element: (
+      <Guard>
+        <Layout />
+      </Guard>
+    ),
     children: [
       { path: "profile", element: <Profile /> },
       { path: "new chat", element: <NewChat /> },
@@ -60,6 +66,13 @@ function App() {
     <React.Fragment>
       <Provider store={store}>
         <RouterProvider router={router} />
+
+        <ToastContainer
+          position="top-center"
+          autoClose={3000}
+          hideProgressBar={true}
+          limit={1}
+        />
       </Provider>
     </React.Fragment>
   );

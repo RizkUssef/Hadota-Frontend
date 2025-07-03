@@ -1,9 +1,6 @@
-import { asyncThunkCreator, createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import { createSlice } from "@reduxjs/toolkit";
 
 
-export const users = createAsyncThunk("counter/users", function(){
-    return  fetch('http://127.0.0.1:8000/api/user').then((res)=>{ return res.json()}).catch((res)=>{console.log(res)});
-    });
 const counterSlice = createSlice({
     name: "counter",
     initialState: {
@@ -22,13 +19,6 @@ const counterSlice = createSlice({
             state.count = 0;
         },
     },
-    // extraReducers:function(builder){
-    //     builder.addCase(users.fulfilled,function(state,action){
-    //         console.log(action.payload.data[0].email);
-    //         // console.log(state);
-    //         // console.log("pop");
-    //     })
-    // }
 });
 
 export const { increment, decrement, reset } = counterSlice.actions;
