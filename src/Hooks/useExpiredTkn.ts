@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useDispatch } from "react-redux";
-import { setIsExpired } from "../Redux/TknSlice";
+import { setIsExpired, setTkn } from "../Redux/TknSlice";
 import { jwtDecode } from "jwt-decode";
 import { useNavigate } from "react-router-dom";
 
@@ -18,10 +18,12 @@ export function useExpiredTkn() {
       } else {
         disp(setIsExpired(true));
         localStorage.removeItem("tkn");
+        disp(setTkn(""));
         navigate("/");
       }
     } else {
       disp(setIsExpired(true));
+      disp(setTkn(""));
       navigate("/");
     }
   }, []);

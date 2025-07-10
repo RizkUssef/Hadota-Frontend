@@ -3,7 +3,7 @@ import { createSlice } from "@reduxjs/toolkit";
 const TknSlice = createSlice({
   name: "tkn",
   initialState: {
-    tkn: "",
+    tkn: localStorage.getItem("tkn") || "",
     isExpired: false,
   },
   reducers: {

@@ -66,7 +66,6 @@ function App() {
     <React.Fragment>
       <Provider store={store}>
         <RouterProvider router={router} />
-
         <ToastContainer
           position="top-center"
           autoClose={3000}

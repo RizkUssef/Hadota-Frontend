@@ -25,7 +25,7 @@ export default function Login() {
   const { formik, submitResult } = useDynamicForm({
     fields,
     validationSchema,
-    apiEndpoint: "http://127.0.0.1:8000/api/login",
+    apiEndpoint: "login",
   });
 
   return (

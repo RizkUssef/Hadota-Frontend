@@ -4,8 +4,8 @@ import themeReducer from "./ThemeSlice";
 import tknReducer from "./TknSlice";
 import submitResultReducer from "./SubmitResultSlice";
 import isExpiredReducer from "./TknSlice";
-
-
+import UserReducer from "./UserSlice";
+// import ProfileReducer from "./ProfileSlice";
 
 const store: Store = configureStore({
   reducer: {
@@ -14,6 +14,8 @@ const store: Store = configureStore({
     tkn: tknReducer,
     submitResult: submitResultReducer,
     isExpired: isExpiredReducer,
+    user: UserReducer,
+    // profile : ProfileReducer
   },
 });
 
