@@ -12,16 +12,15 @@ export default function EditProfile() {
   useEffect(() => {
     disp(getUser());
   }, [disp]);
-  const { profile, loading, error } = useSelector((state) => state.user);
-  // console.log("====================================");
-  // console.log(`pro ${profile.data[0]}`);
-  // console.log(`pro ${loading}`);
-  // console.log(`pro ${error}`);
-  // console.log("====================================");
-
+  const { profile } = useSelector((state) => state.user);
 
   const fields = [
-    { name: "user_name", type: "text", label: "User Name",placeholder:`${profile.data[0].userName}` },
+    {
+      name: "user_name",
+      type: "text",
+      label: "User Name",
+      placeholder: `${profile?.data[0].userName}`,
+    },
   ];
 
   const links = [];
@@ -46,10 +45,10 @@ export default function EditProfile() {
     fields,
     validationSchema,
     apiEndpoint: "userupdate",
-    formMethod:"post",
+    formMethod: "post",
     extraInitialValues: {
-    avatar_url: null, // ✅ passed externally
-  },
+      avatar_url: null,
+    },
   });
 
   return (
@@ -82,9 +81,6 @@ export default function EditProfile() {
               onChange={(e) => {
                 if (e.currentTarget.files && e.currentTarget.files[0]) {
                   formik.setFieldValue("avatar_url", e.currentTarget.files[0]);
-                  console.log("====================================");
-                  console.log(formik.values.avatar_url);
-                  console.log("====================================");
                 }
               }}
             />
@@ -95,7 +91,7 @@ export default function EditProfile() {
             />
             <img
               className="w-24 h-24 place-self-center rounded-full object-cover"
-              src={`http://127.0.0.1:8000/storage/${profile.data[0].avatarUrl}`}
+              src={`http://127.0.0.1:8000/storage/${profile?.data[0].avatarUrl}`}
               alt="profile"
             />
           </div>

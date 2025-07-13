@@ -1,12 +1,9 @@
 import { useFormik } from "formik";
-import axios from "axios";
-import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { setSubmitResult } from "../Redux/SubmitResultSlice";
 import { setTkn } from "../Redux/TknSlice";
 import { useNavigate } from "react-router-dom";
 import axiosInstance from "../Api/axiosInstance";
-import { setProfile } from "../Redux/ProfileSlice";
 
 
 export function useDynamicForm({
@@ -42,7 +39,6 @@ export function useDynamicForm({
           .then((res) => {
             if(apiEndpoint == "login"){
               disp(setSubmitResult({ success: true, data: res.data  }));
-              disp(setProfile(res.data.data.user[0]));
               console.log('====================================');
               console.log(res.data.data.user[0].id);
               console.log('====================================');
@@ -60,33 +56,7 @@ export function useDynamicForm({
             const error = res.response.data.errors || res.message;
             disp(setSubmitResult({ success: false, error: error }));
           });
-      } 
-      // else if (formMethod == "put") {
-      //   await axiosInstance
-      //     .put(apiEndpoint, formData
-      //     //   {
-      //     //   headers: {
-      //     //     "Content-Type": "multipart/form-data",
-      //     //     // "Content-Type": "application/json",
-      //     //   },
-      //     // }
-      //   )
-      //     .then((res) => {
-      //       console.log([...formData.entries()]);
-      //       disp(setSubmitResult({ success: true, data: res.data }));
-      //       console.log("====================================");
-      //       console.log(res);
-      //       console.log("====================================");
-      //       resetForm();
-      //     })
-      //     .catch((res) => {
-      //       console.log("====================================");
-      //       console.log(res);
-      //       console.log("====================================");
-      //       const error = res.response.data.errors || res.message;
-      //       disp(setSubmitResult({ success: false, error: error }));
-      //     });
-      // }
+      }
     },
   });
 
