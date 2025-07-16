@@ -7,7 +7,7 @@ import { MdGroupAdd } from "react-icons/md";
 
 export default function NewChat() {
   const fields = [
-    { name: "User Name", type: "text" },
+    { name: "user_name", type: "text", label: "User Name" },
     // {name : "password" , type:"password"}
   ];
 
@@ -21,7 +21,7 @@ export default function NewChat() {
   const { formik, submitResult } = useDynamicForm({
     fields,
     validationSchema,
-    apiEndpoint: "http://localhost:8000/api/contact",
+    apiEndpoint: "add contant",
   });
 
   return (

@@ -71,9 +71,13 @@ body #root {
 
 }
 .recive-msg{
-  @apply bg-light-recive-msg dark:bg-dark-recive-msg p-2 rounded-xl max-w-lg;
+  @apply bg-light-recive-msg dark:bg-dark-recive-msg p-2 rounded-xl  max-w-[55%] ;
 }
 .send-msg{
-  @apply bg-light-send-msg dark:bg-dark-send-msg  px-2 py-1 rounded-xl self-end;
+  @apply bg-light-send-msg dark:bg-dark-send-msg  px-2 py-1 rounded-xl self-end max-w-[55%] ;
 }
+.msg-form{
+  @apply flex justify-between items-center w-full  rounded-tr-4xl rounded-tl-4xl relative;
+}
+
 

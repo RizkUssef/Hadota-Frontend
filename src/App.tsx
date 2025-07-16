@@ -8,7 +8,6 @@ import Layout from "./Components/Layout/Layout";
 import React from "react";
 import Chats from "./Components/Chats/Chats";
 import ChatPage from "./Components/ChatPage/ChatPage";
-// import ChatContent from "./Components/ChatContent/ChatContent";
 import Profile from "./Components/Profile/Profile";
 import AuthLayout from "./Components/Auth/AuthLayout";
 import ForgetPassword from "./Components/ForgetPassword/ForgetPassword";
@@ -20,6 +19,7 @@ import EditProfile from "./Components/EditProfile/EditProfile";
 import Settings from "./Components/Settings/Settings";
 import { ToastContainer } from "react-toastify";
 import Guard from "./Components/Guard/Guard";
+import ChatContent from "./Components/ChatContent/ChatContent";
 
 const router = createBrowserRouter([
   {
@@ -55,6 +55,7 @@ const router = createBrowserRouter([
           { path: "groups", element: <ChatPage /> },
           { path: "blocked", element: <ChatPage /> },
           { path: "archive", element: <ChatPage /> },
+          { path: "user/:id", element: <ChatContent /> },
         ],
       },
     ],

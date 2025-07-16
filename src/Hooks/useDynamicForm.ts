@@ -39,9 +39,6 @@ export function useDynamicForm({
           .then((res) => {
             if(apiEndpoint == "login"){
               disp(setSubmitResult({ success: true, data: res.data  }));
-              console.log('====================================');
-              console.log(res.data.data.user[0].id);
-              console.log('====================================');
               if (res.data.data.token) {
                 disp(setTkn(res.data.data.token));
                 localStorage.setItem("tkn", res.data.data.token);
@@ -49,12 +46,18 @@ export function useDynamicForm({
               }
             }else{
               disp(setSubmitResult({ success: true, data: res.data }));
+              console.log('====================================');
+              console.log(res.data);
+              console.log('====================================');
             }
             resetForm();
           })
           .catch((res) => {
             const error = res.response.data.errors || res.message;
             disp(setSubmitResult({ success: false, error: error }));
+            console.log('====================================');
+            console.log(res.message);
+            console.log('====================================');
           });
       }
     },

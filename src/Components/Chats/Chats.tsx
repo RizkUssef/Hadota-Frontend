@@ -3,7 +3,7 @@ import chat1 from "../../assets/chat1.png";
 import chat2 from "../../assets/chat2.png";
 import { Link, Outlet } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { getUserChats } from "../../Redux/UserSlice";
+import { getCurrentChat, getUserChats } from "../../Redux/UserSlice";
 
 export default function Chats() {
   const {activeTab} = useSelector((state) => state.chat);
@@ -13,26 +13,10 @@ export default function Chats() {
   useEffect(()=>{
     disp(getUserChats());
   },[disp])
-  const { data, loading, error } = useSelector((state) => state.user);
-
-  console.log('====================================');
-  // console.log(`pro ${profile.userName}`);
-  console.log('====================================');
-  // const db = data?.data;
-  // (data?.data) ? (data.map(chat=>(console.log(chat.user_name)))) : ("");
-  // if (data) {
-  //   data.data.map(chat => (
-  //     console.log(chat.user_name)
-  //   ));
-  // }
-  // console.log(JSON.stringify(data?.data[0]));
-  // console.log(loading);
-  // console.log(error);
-  // console.log('====================================');
-
+  const { data } = useSelector((state) => state.user);
   return (
     <>
-      <div className="font-msg flex flex-col gap-3 dark:bg-dark-card-bg bg-light-card-bg px-5 py-4 rounded-4xl h-full mb-10">
+      <div className="font-msg flex flex-col gap-3 dark:bg-dark-card-bg bg-light-card-bg px-5 py-4 rounded-4xl h-full mb-10 shrink-0">
         <h1 className="text-2xl font-main text-unread-msg">{activeTab}</h1>
         <input
           className="all_inputs"
@@ -44,7 +28,7 @@ export default function Chats() {
         <div className="flex flex-col justify-between items-center gap-5 overflow-x-hidden overflow-y-scroll">
           {data
             ? data?.data?.map((chat) => (
-                <Link key={chat.id} to={"user"}>
+                <Link key={chat.id} to={`user/${chat.id}`} onClick={()=>{disp(getCurrentChat(chat.id));}}>
                   <div className="flex justify-between items-center gap-5">
                     <img
                       className="w-15 h-15 object-cover rounded-full"

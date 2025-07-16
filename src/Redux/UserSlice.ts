@@ -5,14 +5,21 @@ export const getUserChats = createAsyncThunk("user/chats",async ()=>{
   const res = await axiosInstance.get("/userchats");
   return res.data;
 })
+
 export const getUser = createAsyncThunk("user/profile",async ()=>{
   const res = await axiosInstance.get("/user");
   return res.data;
 })
+
+export const getCurrentChat = createAsyncThunk("user/getCurrentChat", async (id) => {
+  const res = await axiosInstance.get(`/current chat/${id}`);
+  return res.data;
+});
 const UserSlice = createSlice({
   name: "user",
   initialState: {
     profile:null,
+    currentChat:null,
     data: null,
     loading: false,
     error: null,
@@ -31,6 +38,21 @@ const UserSlice = createSlice({
         state.data = action.payload;
       })
       .addCase(getUserChats.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message;
+      })
+      .addCase(getCurrentChat.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(getCurrentChat.fulfilled, (state, action) => {
+        state.loading = false;
+        state.currentChat = action.payload;
+        console.log('====================================');
+        console.log(action.payload);
+        console.log('====================================');
+      })
+      .addCase(getCurrentChat.rejected, (state, action) => {
         state.loading = false;
         state.error = action.error.message;
       })
