@@ -2,7 +2,6 @@ import * as Yup from "yup";
 import DynamicForm from "../DynamicForm/DynamicForm";
 import { useDynamicForm } from "../../Hooks/useDynamicForm";
 import { Link } from "react-router-dom";
-import { FaUserPlus } from "react-icons/fa";
 import { MdGroupAdd } from "react-icons/md";
 
 export default function NewChat() {
@@ -15,7 +14,6 @@ export default function NewChat() {
 
   const validationSchema = Yup.object({
     user_name: Yup.string().required("user name is required"),
-    // password: Yup.string().required("password is required").min(8,"password must be more than 8 char"),
   });
 
   const { formik, submitResult } = useDynamicForm({

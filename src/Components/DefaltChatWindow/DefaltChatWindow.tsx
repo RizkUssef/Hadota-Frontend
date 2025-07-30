@@ -1,6 +1,6 @@
 import logo from "../../assets/Logo.svg";
 
-export default function ChatPage() {
+export default function DefaltChatWindow() {
   return (
     <div className="flex flex-col mb-10 justify-center items-center flex-grow bg-light-chat-page-bg dark:bg-dark-chat-page-bg rounded-4xl h-full">
       <img src={logo} alt="logo" />

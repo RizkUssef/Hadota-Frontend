@@ -7,7 +7,7 @@ import Register from "./Components/Register/Register";
 import Layout from "./Components/Layout/Layout";
 import React from "react";
 import Chats from "./Components/Chats/Chats";
-import ChatPage from "./Components/ChatPage/ChatPage";
+import ChatPage from "./Components/DefaltChatWindow/DefaltChatWindow";
 import Profile from "./Components/Profile/Profile";
 import AuthLayout from "./Components/Auth/AuthLayout";
 import ForgetPassword from "./Components/ForgetPassword/ForgetPassword";
@@ -19,7 +19,11 @@ import EditProfile from "./Components/EditProfile/EditProfile";
 import Settings from "./Components/Settings/Settings";
 import { ToastContainer } from "react-toastify";
 import Guard from "./Components/Guard/Guard";
-import ChatContent from "./Components/ChatContent/ChatContent";
+import ChatContent from "./Components/ChatWindow/ChatWindow";
+import ChatContainer from "./Components/ChatContainer/ChatContainer";
+import DefaltChatWindow from "./Components/DefaltChatWindow/DefaltChatWindow";
+import ChatWindow from "./Components/ChatWindow/ChatWindow";
+import ContactsList from "./Components/ContactsList/ContactsList";
 
 const router = createBrowserRouter([
   {
@@ -46,16 +50,17 @@ const router = createBrowserRouter([
       { path: "new chat", element: <NewChat /> },
       { path: "new Group", element: <NewGroup /> },
       { path: "edit profile", element: <EditProfile /> },
+      { path: "contacts", element: <ContactsList /> },
       { path: "settings", element: <Settings /> },
       {
         path: "chats",
-        element: <Chats />,
+        element: <ChatContainer />,
         children: [
-          { index: true, element: <ChatPage /> },
-          { path: "groups", element: <ChatPage /> },
-          { path: "blocked", element: <ChatPage /> },
-          { path: "archive", element: <ChatPage /> },
-          { path: "user/:id", element: <ChatContent /> },
+          { index: true, element: <DefaltChatWindow /> },
+          { path: "groups", element: <DefaltChatWindow /> },
+          { path: "blocked", element: <DefaltChatWindow /> },
+          { path: "archive", element: <DefaltChatWindow /> },
+          { path: "user/:id", element: <ChatWindow /> },
         ],
       },
     ],

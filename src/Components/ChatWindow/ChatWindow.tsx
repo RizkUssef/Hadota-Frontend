@@ -12,7 +12,7 @@ import DynamicForm from "../DynamicForm/DynamicForm";
 import { ErrorMessage, Field, Form, FormikProvider } from "formik";
 
 
-export default function ChatContent() {
+export default function ChatWindow() {
   // set and use the formik 
     const fields = [
       { name: "msg", type: "text" },

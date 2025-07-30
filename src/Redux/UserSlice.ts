@@ -1,8 +1,8 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axiosInstance from "../Api/axiosInstance";
 
-export const getUserChats = createAsyncThunk("user/chats",async ()=>{
-  const res = await axiosInstance.get("/userchats");
+export const getUserChats = createAsyncThunk("user/contacts",async ()=>{
+  const res = await axiosInstance.get("/user contacts");
   return res.data;
 })
 
@@ -36,6 +36,9 @@ const UserSlice = createSlice({
       .addCase(getUserChats.fulfilled, (state, action) => {
         state.loading = false;
         state.data = action.payload;
+                console.log("====================================");
+                console.log(action.payload);
+                console.log("====================================");
       })
       .addCase(getUserChats.rejected, (state, action) => {
         state.loading = false;

@@ -14,7 +14,7 @@ import { createSlice } from "@reduxjs/toolkit";
 const chatSlice = createSlice({
   name: "chat",
   initialState: {
-    activeTab: "", // e.g., "groups", "blocked", etc.
+    activeTab: "Chats", // e.g., "groups", "blocked", etc.
   },
   reducers: {
     setActiveTab: (state, action) => {

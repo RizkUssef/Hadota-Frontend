@@ -2,7 +2,7 @@ import { BiSolidArchiveIn } from "react-icons/bi";
 import { FaUser } from "react-icons/fa";
 import { HiMiniChatBubbleLeftRight, HiMiniUserGroup } from "react-icons/hi2";
 import { IoLogOutOutline, IoSettings } from "react-icons/io5";
-import { MdBlock } from "react-icons/md";
+import { MdBlock, MdContacts } from "react-icons/md";
 import { RiChatNewFill } from "react-icons/ri";
 import { useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
@@ -47,6 +47,9 @@ export default function Sidebar() {
         </Link>
         <Link to={"/hadota/new chat"}>
           <RiChatNewFill />
+        </Link>
+        <Link to={"/hadota/contacts"}>
+          <MdContacts />
         </Link>
         <Link
           to={"/hadota/chats/archive"}
