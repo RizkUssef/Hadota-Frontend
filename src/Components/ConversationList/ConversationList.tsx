@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import defImg from "../../assets/default.png";
 import { useDispatch, useSelector } from "react-redux";
-import { getCurrentChat, getUserChats } from "../../Redux/UserSlice";
+import { getCurrentChat, getUserChats, getUserConversations } from "../../Redux/UserSlice";
 import { RiChatNewFill } from "react-icons/ri";
 
 export default function ConversationList() {
@@ -11,15 +11,15 @@ export default function ConversationList() {
 
   const disp = useDispatch();
   useEffect(() => {
-    disp(getUserChats());
+    disp(getUserConversations());
   }, [disp]);
-  const { data } = useSelector((state) => state.user);
-  console.log(data);
+  const { conversations } = useSelector((state) => state.user);
+  console.log(conversations);
   return (
     <>
       <div className="font-msg flex flex-col gap-3 dark:bg-dark-card-bg bg-light-card-bg px-5 py-4 rounded-4xl h-full mb-10 shrink-0">
         <h1 className="text-2xl font-main text-unread-msg">{activeTab}</h1>
-        {data ? (
+        {conversations ? (
           <div>
             <input
               className="all_inputs mb-5"
@@ -29,32 +29,32 @@ export default function ConversationList() {
               placeholder="Search for Cahts"
             />
             <div className="flex flex-col justify-between items-center gap-5 overflow-x-hidden overflow-y-scroll">
-              {data?.data?.map((chat) => (
+              {conversations?.data?.map((conv) => (
                 <Link
-                  key={chat.id}
-                  to={`user/${chat.id}`}
+                  key={conv.id}
+                  to={`user/${conv.id}`}
                   onClick={() => {
-                    disp(getCurrentChat(chat.id));
+                    disp(getCurrentChat(conv.id));
                   }}
                 >
                   <div className="flex justify-between items-center gap-5">
-                    {chat.avatarUrl ? (
+                    {conv.avatarUrl ? (
                       <img
                         className="w-15 h-15 object-cover rounded-full"
-                        src={`http://127.0.0.1:8000/storage/${chat.avatarUrl}`}
-                        alt="chat user"
+                        src={`http://127.0.0.1:8000/storage/${conv.avatarUrl}`}
+                        alt="conv user"
                       />
                     ) : (
                       <img
                         className="w-15 h-15 object-cover rounded-full"
                         src={defImg}
-                        alt="chat user"
+                        alt="conv user"
                       />
                     )}
                     <div className="flex ">
                       <div className="text-unread-msg flex flex-col justify-around">
                         <h1 className="capitalize text-xl font-main">
-                          {chat.userName}
+                          {conv.userName}
                         </h1>
                         <p className="truncate w-48 overflow-hidden whitespace-nowrap">
                           Lorem ipsum dolor sit amet consectetur adipisicing

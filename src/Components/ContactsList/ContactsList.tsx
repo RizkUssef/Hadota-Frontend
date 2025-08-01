@@ -14,7 +14,6 @@ export default function ContactsList() {
     disp(getUserChats());
   }, [disp]);
   const { data } = useSelector((state) => state.user);
-  console.log(data);
   return (
     <div className="w-full">
       <div className="font-msg flex flex-col gap-3 dark:bg-dark-card-bg bg-light-card-bg px-5 py-4 rounded-4xl h-full mb-10 shrink-0 w-[30%] justify-self-center">
