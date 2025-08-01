@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import defImg from "../../assets/default.png";
 import { useDispatch, useSelector } from "react-redux";
-import { getCurrentChat, getUserChats, getUserConversations } from "../../Redux/UserSlice";
+import { getCurrentChat, getCurrentConversation, getUserChats, getUserConversations } from "../../Redux/UserSlice";
 import { RiChatNewFill } from "react-icons/ri";
 
 export default function ConversationList() {
@@ -14,7 +14,9 @@ export default function ConversationList() {
     disp(getUserConversations());
   }, [disp]);
   const { conversations } = useSelector((state) => state.user);
-  console.log(conversations);
+// console.log('====================================');
+// console.log(conversations?.data);
+// console.log('====================================');
   return (
     <>
       <div className="font-msg flex flex-col gap-3 dark:bg-dark-card-bg bg-light-card-bg px-5 py-4 rounded-4xl h-full mb-10 shrink-0">
@@ -30,18 +32,23 @@ export default function ConversationList() {
             />
             <div className="flex flex-col justify-between items-center gap-5 overflow-x-hidden overflow-y-scroll">
               {conversations?.data?.map((conv) => (
+                // {console.log('====================================');
+                // console.log(conv);
+                // console.log('====================================');}
+                
                 <Link
-                  key={conv.id}
-                  to={`user/${conv.id}`}
+                  key={conv?.user.id}
+                  to={`user/${conv?.user.id}`}
                   onClick={() => {
-                    disp(getCurrentChat(conv.id));
+                    disp(getCurrentConversation(conv.conversationId));
                   }}
                 >
+                 {/* <p>{conv.id}</p> */}
                   <div className="flex justify-between items-center gap-5">
-                    {conv.avatarUrl ? (
+                    {conv.user.avatarUrl ? (
                       <img
                         className="w-15 h-15 object-cover rounded-full"
-                        src={`http://127.0.0.1:8000/storage/${conv.avatarUrl}`}
+                        src={`http://127.0.0.1:8000/storage/${conv?.user.avatarUrl}`}
                         alt="conv user"
                       />
                     ) : (
@@ -54,7 +61,8 @@ export default function ConversationList() {
                     <div className="flex ">
                       <div className="text-unread-msg flex flex-col justify-around">
                         <h1 className="capitalize text-xl font-main">
-                          {conv.userName}
+                          {conv?.user.userName}
+                          {/* {conv.conversationId} */}
                         </h1>
                         <p className="truncate w-48 overflow-hidden whitespace-nowrap">
                           Lorem ipsum dolor sit amet consectetur adipisicing

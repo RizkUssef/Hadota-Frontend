@@ -26,8 +26,8 @@ export function useDynamicForm({
   const formik = useFormik({
     initialValues,
     validationSchema,
+    enableReinitialize:true,
     onSubmit: async (values, { resetForm }) => {
-
       const formData = new FormData();
       for (const key in values) {
         formData.append(key, values[key]);

@@ -4,58 +4,73 @@ import { BiSolidArchiveIn } from "react-icons/bi";
 import { MdDelete } from "react-icons/md";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { getUser } from "../../Redux/UserSlice";
+import { getCurrentConversation, getUser } from "../../Redux/UserSlice";
 import { useEffect } from "react";
 import * as Yup from "yup";
 import { useDynamicForm } from "../../Hooks/useDynamicForm";
 import DynamicForm from "../DynamicForm/DynamicForm";
 import { ErrorMessage, Field, Form, FormikProvider } from "formik";
 
-
 export default function ChatWindow() {
-  // set and use the formik 
-    const fields = [
-      { name: "msg", type: "text" },
-    ];
-
-    const links = [ ];
-
-    const validationSchema = Yup.object({
-      msg: Yup.string().required("message is required"),
-    });
-
-    const { formik, submitResult } = useDynamicForm({
-      fields,
-      validationSchema,
-      apiEndpoint: "send msg",
-    });
-
-
   // make hook for it
   const disp = useDispatch();
   useEffect(() => {
-    disp(getUser());
+    disp(getCurrentConversation());
   }, [disp]);
-  const { currentChat } = useSelector((state) => state.user);
+  const { currentConversation } = useSelector((state) => state?.user);
+  // set and use the formik
+  const fields = [
+    {
+      name: "content",
+      type: "text",
+      defaultValue: "",
+    },
+    {
+      name: "senderId",
+      type: "hidden",
+      defaultValue: currentConversation?.data?.[0]?.user?.id ?? "",
+    },
+    {
+      name: "conversationId",
+      type: "hidden",
+      defaultValue: currentConversation?.data?.[0]?.conversationId ?? "",
+    },
+  ];
+
+  const links = [];
+
+  const validationSchema = Yup.object({
+    content: Yup.string().required("message is required"),
+    senderId: Yup.string().required("sender is required"),
+    conversationId: Yup.string().required("conv is req"),
+  });
+
+
+  const { formik, submitResult } = useDynamicForm({
+    fields,
+    validationSchema,
+    apiEndpoint: "send msg",
+  });
+
   return (
     <div className="flex flex-col mb-10 justify-between items-start flex-grow bg-light-chat-page-bg dark:bg-dark-chat-page-bg rounded-4xl h-full">
       <div className="flex justify-between items-center w-full px-5 py-3 bg-light-card-bg dark:bg-dark-card-bg  rounded-tr-4xl rounded-tl-4xl font-main text-unread-msg text-2xl">
         <div className="flex justify-between gap-3 items-center">
           <div className="relative">
-            {currentChat?.data[0].status == "online" ? (
+            {currentConversation?.data[0]?.user.status == "online" ? (
               <div className="bg-green-500 w-3 h-3 absolute right-1 rounded-full"></div>
-            ) : currentChat?.data[0].status == "busy" ? (
+            ) : currentConversation?.data[0]?.user.status == "busy" ? (
               <div className="bg-orange-300 w-3 h-3 absolute right-1 rounded-full"></div>
             ) : (
               ""
             )}
             <img
               className="w-15 h-15 rounded-full object-cover"
-              src={`http://127.0.0.1:8000/storage/${currentChat?.data[0].avatarUrl}`}
+              src={`http://127.0.0.1:8000/storage/${currentConversation?.data[0]?.user.avatarUrl}`}
               alt=""
             />
           </div>
-          <h1>{currentChat?.data[0].userName}</h1>
+          <h1>{currentConversation?.data[0]?.user?.userName}</h1>
         </div>
         <div className="flex justify-between items-center space-x-7 text-light-main-icon dark:text-dark-main-icon">
           <Link to={"/"}>
@@ -132,14 +147,32 @@ export default function ChatWindow() {
           <Form className="msg-form" onSubmit={formik.handleSubmit}>
             <Field
               className="all_inputs"
-              name="msg"
+              name="content"
               type="text"
               placeholder="Write your text"
               as="input"
-              id="msg"
+              id="content"
             />
             <ErrorMessage
-              name="msg"
+              name="content"
+              component="div"
+              className="error_msg"
+            />
+            <Field
+              type="hidden"
+              name="senderId"
+            />
+            <ErrorMessage
+              name="senderId"
+              component="div"
+              className="error_msg"
+            />
+            <Field
+              type="hidden"
+              name="conversationId"
+            />
+            <ErrorMessage
+              name="conversationId"
               component="div"
               className="error_msg"
             />
@@ -151,20 +184,6 @@ export default function ChatWindow() {
             </button>
           </Form>
         </FormikProvider>
-        {/* <form className="msg-form" action="">
-          <input
-            className="all_inputs"
-            type="text"
-            id="msg"
-            placeholder="Write Message"
-          />
-          <button
-            className="absolute right-3 cursor-pointer text-light-main-icon text-xl"
-            type="submit"
-          >
-            <IoSend />
-          </button>
-        </form> */}
       </div>
     </div>
   );

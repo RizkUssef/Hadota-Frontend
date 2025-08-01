@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import defImg from "../../assets/default.png";
 import { useDispatch, useSelector } from "react-redux";
-import { getCurrentChat, getUserChats } from "../../Redux/UserSlice";
+import { getCurrentChat, getCurrentConversation, getUserChats } from "../../Redux/UserSlice";
 import { RiChatNewFill } from "react-icons/ri";
 
 export default function ContactsList() {
@@ -34,6 +34,7 @@ export default function ContactsList() {
                   to={`/hadota/chats/user/${chat.id}`}
                   onClick={() => {
                     disp(getCurrentChat(chat.id));
+                    // disp(getCurrentConversation(conv.conversationId));
                   }}
                 >
                   <div className="flex justify-between items-center gap-5">

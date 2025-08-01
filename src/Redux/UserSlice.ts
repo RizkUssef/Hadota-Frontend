@@ -27,11 +27,19 @@ export const getCurrentChat = createAsyncThunk(
     return res.data;
   }
 );
+export const getCurrentConversation = createAsyncThunk(
+  "user/getCurrentConversation",
+  async (id) => {
+    const res = await axiosInstance.get(`/user-conversations/${id}`);
+    return res.data;
+  }
+);
 const UserSlice = createSlice({
   name: "user",
   initialState: {
     profile: null,
     currentChat: null,
+    currentConversation: null,
     data: null,
     loading: false,
     error: null,
@@ -76,6 +84,21 @@ const UserSlice = createSlice({
         state.loading = false;
         state.error = action.error.message;
       })
+      .addCase(getCurrentConversation.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(getCurrentConversation.fulfilled, (state, action) => {
+        state.loading = false;
+        state.currentConversation = action.payload;
+        // console.log('====================================');
+        // console.log(state.currentConversation);
+        // console.log('====================================');
+      })
+      .addCase(getCurrentConversation.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message;
+      })
       .addCase(getUserConversations.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -83,6 +106,9 @@ const UserSlice = createSlice({
       .addCase(getUserConversations.fulfilled, (state, action) => {
         state.loading = false;
         state.conversations = action.payload;
+        // console.log('====================================');
+        // console.log(state.conversations);
+        // console.log('====================================');
       })
       .addCase(getUserConversations.rejected, (state, action) => {
         state.loading = false;
@@ -91,5 +117,4 @@ const UserSlice = createSlice({
   },
 });
 
-// export const { } = UserSlice.actions;
 export default UserSlice.reducer;
