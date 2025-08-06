@@ -2,21 +2,20 @@ import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import defImg from "../../assets/default.png";
 import { useDispatch, useSelector } from "react-redux";
-import { getCurrentChat, getCurrentConversation, getUserChats, getUserConversations } from "../../Redux/UserSlice";
+import { getCurrentConversation, getUserConversations } from "../../Redux/UserSlice";
 import { RiChatNewFill } from "react-icons/ri";
+import { setCurrentConversation } from "../../Redux/CurrentConversationSlice";
 
 export default function ConversationList() {
   const { activeTab } = useSelector((state) => state.chat);
-  // const {profile} = useSelector((state) => state.profile);
 
   const disp = useDispatch();
   useEffect(() => {
     disp(getUserConversations());
   }, [disp]);
+
   const { conversations } = useSelector((state) => state.user);
-// console.log('====================================');
-// console.log(conversations?.data);
-// console.log('====================================');
+
   return (
     <>
       <div className="font-msg flex flex-col gap-3 dark:bg-dark-card-bg bg-light-card-bg px-5 py-4 rounded-4xl h-full mb-10 shrink-0">
@@ -32,23 +31,20 @@ export default function ConversationList() {
             />
             <div className="flex flex-col justify-between items-center gap-5 overflow-x-hidden overflow-y-scroll">
               {conversations?.data?.map((conv) => (
-                // {console.log('====================================');
-                // console.log(conv);
-                // console.log('====================================');}
-                
                 <Link
-                  key={conv?.user.id}
-                  to={`user/${conv?.user.id}`}
+                  key={conv?.recipientUser.id}
+                  to={`user/${conv?.recipientUser.id}`}
                   onClick={() => {
-                    disp(getCurrentConversation(conv.conversationId));
+                    disp(setCurrentConversation(conv));
+                    disp(getCurrentConversation(conv?.conversationId));
                   }}
                 >
-                 {/* <p>{conv.id}</p> */}
+                  {/* <p>{conv.id}</p> */}
                   <div className="flex justify-between items-center gap-5">
-                    {conv.user.avatarUrl ? (
+                    {conv.recipientUser.avatarUrl ? (
                       <img
                         className="w-15 h-15 object-cover rounded-full"
-                        src={`http://127.0.0.1:8000/storage/${conv?.user.avatarUrl}`}
+                        src={`http://127.0.0.1:8000/storage/${conv?.recipientUser.avatarUrl}`}
                         alt="conv user"
                       />
                     ) : (
@@ -61,8 +57,7 @@ export default function ConversationList() {
                     <div className="flex ">
                       <div className="text-unread-msg flex flex-col justify-around">
                         <h1 className="capitalize text-xl font-main">
-                          {conv?.user.userName}
-                          {/* {conv.conversationId} */}
+                          {conv?.recipientUser.userName}
                         </h1>
                         <p className="truncate w-48 overflow-hidden whitespace-nowrap">
                           Lorem ipsum dolor sit amet consectetur adipisicing

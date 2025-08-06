@@ -34,7 +34,6 @@ export default function ContactsList() {
                   to={`/hadota/chats/user/${chat.id}`}
                   onClick={() => {
                     disp(getCurrentChat(chat.id));
-                    // disp(getCurrentConversation(conv.conversationId));
                   }}
                 >
                   <div className="flex justify-between items-center gap-5">

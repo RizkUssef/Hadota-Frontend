@@ -91,9 +91,6 @@ const UserSlice = createSlice({
       .addCase(getCurrentConversation.fulfilled, (state, action) => {
         state.loading = false;
         state.currentConversation = action.payload;
-        // console.log('====================================');
-        // console.log(state.currentConversation);
-        // console.log('====================================');
       })
       .addCase(getCurrentConversation.rejected, (state, action) => {
         state.loading = false;
@@ -106,9 +103,6 @@ const UserSlice = createSlice({
       .addCase(getUserConversations.fulfilled, (state, action) => {
         state.loading = false;
         state.conversations = action.payload;
-        // console.log('====================================');
-        // console.log(state.conversations);
-        // console.log('====================================');
       })
       .addCase(getUserConversations.rejected, (state, action) => {
         state.loading = false;

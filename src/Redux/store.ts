@@ -1,10 +1,12 @@
-import { configureStore, Store } from "@reduxjs/toolkit";
+import { applyMiddleware, configureStore, Store } from "@reduxjs/toolkit";
 import chatReducer from "./ChatSlice";
 import themeReducer from "./ThemeSlice";
 import tknReducer from "./TknSlice";
 import submitResultReducer from "./SubmitResultSlice";
 import isExpiredReducer from "./TknSlice";
 import UserReducer from "./UserSlice";
+import MessagesReducer from "./MessagesSlice";
+import CurrentConversationReducer from "./CurrentConversationSlice";
 // import ProfileReducer from "./ProfileSlice";
 
 const store: Store = configureStore({
@@ -15,7 +17,8 @@ const store: Store = configureStore({
     submitResult: submitResultReducer,
     isExpired: isExpiredReducer,
     user: UserReducer,
-    // profile : ProfileReducer
+    messages: MessagesReducer,
+    currentConversation: CurrentConversationReducer,
   },
 });
 
