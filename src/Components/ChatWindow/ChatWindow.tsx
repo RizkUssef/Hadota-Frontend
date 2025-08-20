@@ -1,4 +1,5 @@
 import chat3 from "../../assets/chat3.png";
+import defImg from "../../assets/default.png";
 import { IoNotificationsOff, IoSend } from "react-icons/io5";
 import { BiSolidArchiveIn } from "react-icons/bi";
 import { MdDelete } from "react-icons/md";
@@ -65,13 +66,21 @@ export default function ChatWindow() {
             ) : (
               ""
             )}
-            <img
-              className="w-15 h-15 rounded-full object-cover"
-              src={`http://127.0.0.1:8000/storage/${currentConversation?.recipientUser.avatarUrl}`}
-              alt=""
-            />
+            {currentConversation?.recipientUser.avatarUrl ? (
+              <img
+                className="w-15 h-15 object-cover rounded-full"
+                src={`http://127.0.0.1:8000/storage/${currentConversation?.recipientUser.avatarUrl}`}
+                alt="conv user"
+              />
+            ) : (
+              <img
+                className="w-15 h-15 object-cover rounded-full"
+                src={defImg}
+                alt="conv user"
+              />
+            )}
           </div>
-          <h1>{currentConversation?.recipientUser?.userName}</h1>
+          <h1>{currentConversation?.recipientUser?.username}</h1>
         </div>
         <div className="flex justify-between items-center space-x-7 text-light-main-icon dark:text-dark-main-icon">
           <Link to={"/"}>
@@ -86,18 +95,16 @@ export default function ChatWindow() {
         </div>
       </div>
       <div className="px-5 self-start w-full flex flex-col justify-start items-start h-full gap-2 p-2 overflow-scroll text-text-msg-light dark:text-text-msg-dark text-l">
-        {messages?.data?.map((message) => 
-          
-            message?.senderId === currentConversation?.senderId ? (
-              <div key={message.id} className="send-msg">
-                <p>{message?.content}</p>
-              </div>
-            ) : (
-              
-                <div key={message.id} className="recive-msg">
-                  <p>{message?.content}</p>
-                </div>
-            )
+        {messages?.data?.map((message) =>
+          message?.senderId === currentConversation?.senderId ? (
+            <div key={message.id} className="send-msg">
+              <p>{message?.content}</p>
+            </div>
+          ) : (
+            <div key={message.id} className="recive-msg">
+              <p>{message?.content}</p>
+            </div>
+          )
         )}
       </div>
       <div className="w-full px-5 py-3 pb-5">

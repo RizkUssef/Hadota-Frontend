@@ -4,6 +4,7 @@ import defImg from "../../assets/default.png";
 import { useDispatch, useSelector } from "react-redux";
 import { getCurrentChat, getCurrentConversation, getUserChats } from "../../Redux/UserSlice";
 import { RiChatNewFill } from "react-icons/ri";
+import { addContactToConversation } from "../../Redux/CurrentConversationSlice";
 
 export default function ContactsList() {
   const { activeTab } = useSelector((state) => state.chat);
@@ -12,6 +13,7 @@ export default function ContactsList() {
   const disp = useDispatch();
   useEffect(() => {
     disp(getUserChats());
+    
   }, [disp]);
   const { data } = useSelector((state) => state.user);
   return (
@@ -33,29 +35,28 @@ export default function ContactsList() {
                   key={chat.id}
                   to={`/hadota/chats/user/${chat.id}`}
                   onClick={() => {
-                    disp(getCurrentChat(chat.id));
+                    disp(getCurrentChat(chat?.id));
+                    disp(addContactToConversation(chat.id));
                   }}
                 >
                   <div className="flex justify-between items-center gap-5">
-                      { (chat.avatarUrl)?
+                    {chat.avatarUrl ? (
                       <img
                         className="w-15 h-15 object-cover rounded-full"
-                        src= {`http://127.0.0.1:8000/storage/${chat.avatarUrl}`}
+                        src={`http://127.0.0.1:8000/storage/${chat.avatarUrl}`}
                         alt="chat user"
                       />
-                      
-                      :
+                    ) : (
                       <img
                         className="w-15 h-15 object-cover rounded-full"
-                        src={ defImg }
+                        src={defImg}
                         alt="chat user"
                       />
-                      
-                      }
+                    )}
                     <div className="flex ">
                       <div className="text-unread-msg flex flex-col justify-around">
                         <h1 className="capitalize text-xl font-main">
-                          {chat.userName}
+                          {chat.username}
                         </h1>
                         <p className="truncate w-48 overflow-hidden whitespace-nowrap">
                           Lorem ipsum dolor sit amet consectetur adipisicing

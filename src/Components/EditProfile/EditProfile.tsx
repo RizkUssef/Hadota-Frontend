@@ -16,17 +16,17 @@ export default function EditProfile() {
 
   const fields = [
     {
-      name: "user_name",
+      name: "username",
       type: "text",
       label: "User Name",
-      placeholder: `${profile?.data[0].userName}`,
+      placeholder: `${profile?.data[0].username}`,
     },
   ];
 
   const links = [];
 
   const validationSchema = Yup.object({
-    user_name: Yup.string().required("user name is required"),
+    username: Yup.string().required("user name is required"),
     avatar_url: Yup.mixed()
       .required("A file is required")
       .test(

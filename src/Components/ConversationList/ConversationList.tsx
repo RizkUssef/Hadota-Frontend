@@ -2,7 +2,10 @@ import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import defImg from "../../assets/default.png";
 import { useDispatch, useSelector } from "react-redux";
-import { getCurrentConversation, getUserConversations } from "../../Redux/UserSlice";
+import {
+  getCurrentConversation,
+  getUserConversations,
+} from "../../Redux/UserSlice";
 import { RiChatNewFill } from "react-icons/ri";
 import { setCurrentConversation } from "../../Redux/CurrentConversationSlice";
 
@@ -57,7 +60,7 @@ export default function ConversationList() {
                     <div className="flex ">
                       <div className="text-unread-msg flex flex-col justify-around">
                         <h1 className="capitalize text-xl font-main">
-                          {conv?.recipientUser.userName}
+                          {conv?.recipientUser.username}
                         </h1>
                         <p className="truncate w-48 overflow-hidden whitespace-nowrap">
                           Lorem ipsum dolor sit amet consectetur adipisicing

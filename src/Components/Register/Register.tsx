@@ -4,7 +4,7 @@ import { useDynamicForm } from "../../Hooks/useDynamicForm";
 
 export default function Register() {
   const fields = [
-    { name: "user_name", type: "text", label: "user name" },
+    { name: "username", type: "text", label: "user name" },
     { name: "email", type: "email" },
     { name: "password", type: "password" },
     {
@@ -17,7 +17,7 @@ export default function Register() {
   const links = [{ name: "Already has account login?", path: "/login" }];
 
   const validationSchema = Yup.object({
-    user_name: Yup.string().required("user name is required"),
+    username: Yup.string().required("user name is required"),
     email: Yup.string().email("Invalid email").required("Email is required"),
     password: Yup.string()
       .required("password is required")
@@ -30,7 +30,7 @@ export default function Register() {
   const { formik, submitResult } = useDynamicForm({
     fields,
     validationSchema,
-    apiEndpoint: "http://127.0.0.1:8000/api/user",
+    apiEndpoint: "user",
   });
 
   return (

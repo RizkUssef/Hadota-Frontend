@@ -9,17 +9,44 @@
  *    4. export theactions
  */
 
-import { createSlice } from "@reduxjs/toolkit";
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import axiosInstance from "../Api/axiosInstance";
+
+export const addContactToConversation = createAsyncThunk(
+  "conversation/addContactToConversation",
+  async (contact_id) => {
+    const res = await axiosInstance.get(`add conversation/${contact_id}`);
+    return res.data;
+  }
+);
 
 const CurrentConversationSlice = createSlice({
   name: "CurrentConversation",
   initialState: {
     currentConversation: null, // e.g., "groups", "blocked", etc.
+    data: null,
+    loading: false,
+    error: null,
   },
   reducers: {
     setCurrentConversation: (state, action) => {
       state.currentConversation = action.payload;
     },
+  },
+  extraReducers: (builder) => {
+    builder
+      .addCase(addContactToConversation.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(addContactToConversation.fulfilled, (state, action) => {
+        state.loading = false;
+        state.data = action.payload;
+      })
+      .addCase(addContactToConversation.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message;
+      });
   },
 });
 

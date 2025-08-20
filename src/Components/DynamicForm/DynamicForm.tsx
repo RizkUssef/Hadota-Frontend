@@ -5,7 +5,6 @@ import { BounceLoader } from "react-spinners";
 import { toast } from "react-toastify";
 import { useSelector } from "react-redux";
 
-
 export default function DynamicForm({ formik, fields, formLabel, links, children, formEnc }) {
   const submitResult = useSelector((state) => state.submitResult.submitResult);
   useEffect(() => {

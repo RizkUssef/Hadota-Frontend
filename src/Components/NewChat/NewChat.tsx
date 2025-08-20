@@ -6,14 +6,14 @@ import { MdGroupAdd } from "react-icons/md";
 
 export default function NewChat() {
   const fields = [
-    { name: "user_name", type: "text", label: "User Name" },
+    { name: "username", type: "text", label: "User Name" },
     // {name : "password" , type:"password"}
   ];
 
   const links = [];
 
   const validationSchema = Yup.object({
-    user_name: Yup.string().required("user name is required"),
+    username: Yup.string().required("user name is required"),
   });
 
   const { formik, submitResult } = useDynamicForm({

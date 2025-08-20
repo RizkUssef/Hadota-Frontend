@@ -38,7 +38,7 @@ export default function Profile() {
             <div className="flex">
               <h1 className="w-[25%]">user name</h1>
               <p className="text-msg-text opacity-70">
-                {profile?.data[0].userName}
+                {profile?.data[0].username}
               </p>
             </div>
             <div className="flex">
