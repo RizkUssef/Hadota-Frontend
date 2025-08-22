@@ -10,7 +10,7 @@ export const getUserChats = createAsyncThunk("user/contacts", async () => {
 export const getUserConversations = createAsyncThunk(
   "user/conversations",
   async () => {
-    const res = await axiosInstance.get("/user-conversations");
+    const res = await axiosInstance.get("/user-conversations-part");
     return res.data;
   }
 );

@@ -10,6 +10,8 @@ import { useDynamicForm } from "../../Hooks/useDynamicForm";
 import { ErrorMessage, Field, Form, FormikProvider } from "formik";
 import { getMessages } from "../../Redux/MessagesSlice";
 import { useEffect } from "react";
+import DefaltChatWindow from "../DefaltChatWindow/DefaltChatWindow";
+import { getUserConversations } from "../../Redux/UserSlice";
 
 export default function ChatWindow() {
   const { currentConversation } = useSelector(
@@ -20,7 +22,9 @@ export default function ChatWindow() {
   const convId = currentConversation?.conversationId;
   useEffect(() => {
     disp(getMessages(convId));
+    disp(getUserConversations());
   }, [disp, convId]);
+  
   const { messages } = useSelector((state) => state?.messages);
   const fields = [
     {
@@ -55,6 +59,8 @@ export default function ChatWindow() {
   });
 
   return (
+    <>
+    {currentConversation?
     <div className="flex flex-col mb-10 justify-between items-start flex-grow bg-light-chat-page-bg dark:bg-dark-chat-page-bg rounded-4xl h-full">
       <div className="flex justify-between items-center w-full px-5 py-3 bg-light-card-bg dark:bg-dark-card-bg  rounded-tr-4xl rounded-tl-4xl font-main text-unread-msg text-2xl">
         <div className="flex justify-between gap-3 items-center">
@@ -145,5 +151,9 @@ export default function ChatWindow() {
         </FormikProvider>
       </div>
     </div>
+    :
+     <DefaltChatWindow/> 
+    }
+    </>
   );
 }

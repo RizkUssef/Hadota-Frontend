@@ -23,7 +23,7 @@ export default function ConversationList() {
     <>
       <div className="font-msg flex flex-col gap-3 dark:bg-dark-card-bg bg-light-card-bg px-5 py-4 rounded-4xl h-full mb-10 shrink-0">
         <h1 className="text-2xl font-main text-unread-msg">{activeTab}</h1>
-        {conversations ? (
+        {conversations?.data.length != 0 ? (
           <div>
             <input
               className="all_inputs mb-5"

@@ -46,18 +46,12 @@ export function useDynamicForm({
               }
             }else{
               disp(setSubmitResult({ success: true, data: res.data }));
-              console.log('====================================');
-              console.log(res.data);
-              console.log('====================================');
             }
             resetForm();
           })
           .catch((res) => {
             const error = res.response.data.errors || res.message;
             disp(setSubmitResult({ success: false, error: error }));
-            console.log('====================================');
-            console.log(res.message);
-            console.log('====================================');
           });
       }
     },
