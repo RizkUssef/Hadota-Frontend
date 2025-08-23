@@ -12,11 +12,15 @@ export const getMessages = createAsyncThunk(
 const MessagesSlice = createSlice({
   name: "message",
   initialState: {
-    messages: null,
+    messages: [] as any[],
     loading: false,
     error: null,
   },
-  reducers: {},
+  reducers: {
+    addMessage: (state, action) => {
+      state.messages = [...state.messages, action.payload];
+    },
+  },
   extraReducers: (builder) => {
     builder
       .addCase(getMessages.pending, (state) => {
@@ -25,13 +29,14 @@ const MessagesSlice = createSlice({
       })
       .addCase(getMessages.fulfilled, (state, action) => {
         state.loading = false;
-        state.messages = action.payload;
+        state.messages = action.payload.data ?? [];
       })
       .addCase(getMessages.rejected, (state, action) => {
         state.loading = false;
         state.error = action.error.message;
-      })
+      });
   },
 });
 
+export const { addMessage } = MessagesSlice.actions;
 export default MessagesSlice.reducer;
