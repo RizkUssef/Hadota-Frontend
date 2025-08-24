@@ -2,18 +2,21 @@ import { useEffect } from "react";
 import { FormikProvider, Form, Field, ErrorMessage } from "formik";
 import { Link } from "react-router-dom";
 import { BounceLoader } from "react-spinners";
-import { toast } from "react-toastify";
+// import { toast } from "reacttoastify";
 import { useSelector } from "react-redux";
+import { toast } from "sonner";
 
 export default function DynamicForm({ formik, fields, formLabel, links, children, formEnc }) {
   const submitResult = useSelector((state) => state.submitResult.submitResult);
   useEffect(() => {
     if (submitResult?.success) {
       toast.success(`${submitResult.data.message}`, {
-        position: "top-center",
+        description: `welcome again ${submitResult.data.data.user[0].username}`,
       });
     } else if (submitResult?.error) {
-      toast.error(` ${submitResult.error}`);
+      toast.error(` ${submitResult.error}`, {
+        description: "something went wrong try agian later.",
+      });
     }
   }, [submitResult]);
 
