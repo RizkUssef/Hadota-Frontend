@@ -19,6 +19,7 @@ export default function ChatWindow() {
     (state) => state.currentConversation
   );
   const { messages } = useSelector((state) => state?.messages);
+  console.log(messages);
   const disp = useDispatch();
   const convId = currentConversation?.conversationId;
   useEffect(() => {

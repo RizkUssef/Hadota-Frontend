@@ -13,7 +13,7 @@ export default function ContactsList() {
   const disp = useDispatch();
   useEffect(() => {
     disp(getUserChats());
-    
+    console.log(disp(getUserChats()));
   }, [disp]);
   const { data } = useSelector((state) => state.user);
   return (
