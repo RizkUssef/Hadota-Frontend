@@ -5,14 +5,20 @@ import { IoLogOutOutline, IoSettings } from "react-icons/io5";
 import { MdBlock, MdContacts } from "react-icons/md";
 import { RiChatNewFill } from "react-icons/ri";
 import { useDispatch } from "react-redux";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { setActiveTab } from "../../Redux/ChatSlice";
+import { useEffect } from "react";
+import { logout } from "@/Redux/LogoutSlice";
 // import { fetchUsers } from "../../Redux/Thunks/userThunks";
 
 
 
 export default function Sidebar() {
   const disp = useDispatch();
+  const nav = useNavigate();
+    // useEffect(() => {
+      
+    // }, [disp]);
   return (
     <div className="flex justify-between flex-col min-h-full">
       <div className="text-light-main-icon text-2xl flex flex-col space-y-7 dark:text-dark-main-icon">
@@ -64,7 +70,10 @@ export default function Sidebar() {
         <Link to={"/hadota/settings"}>
           <IoSettings />
         </Link>
-        <Link to={"/logout"}>
+        <Link to={'#'} onClick={()=>{
+          disp(logout());
+          nav('/login');
+        }}>
           <IoLogOutOutline />
         </Link>
       </div>

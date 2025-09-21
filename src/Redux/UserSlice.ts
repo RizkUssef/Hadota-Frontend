@@ -41,6 +41,7 @@ const UserSlice = createSlice({
     currentChat: null,
     currentConversation: null,
     data: null,
+    convLoading: false,
     loading: false,
     error: null,
     conversations: null,
@@ -97,15 +98,15 @@ const UserSlice = createSlice({
         state.error = action.error.message;
       })
       .addCase(getUserConversations.pending, (state) => {
-        state.loading = true;
+        state.convLoading = true;
         state.error = null;
       })
       .addCase(getUserConversations.fulfilled, (state, action) => {
-        state.loading = false;
+        state.convLoading = false;
         state.conversations = action.payload;
       })
       .addCase(getUserConversations.rejected, (state, action) => {
-        state.loading = false;
+        state.convLoading = false;
         state.error = action.error.message;
       });
   },

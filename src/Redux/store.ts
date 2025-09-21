@@ -6,6 +6,7 @@ import submitResultReducer from "./SubmitResultSlice";
 import isExpiredReducer from "./TknSlice";
 import UserReducer from "./UserSlice";
 import MessagesReducer from "./MessagesSlice";
+import logoutReducer from "./LogoutSlice";
 import CurrentConversationReducer from "./CurrentConversationSlice";
 // import ProfileReducer from "./ProfileSlice";
 
@@ -14,6 +15,7 @@ const store: Store = configureStore({
     chat: chatReducer,
     theme: themeReducer,
     tkn: tknReducer,
+    logout: logoutReducer,
     submitResult: submitResultReducer,
     isExpired: isExpiredReducer,
     user: UserReducer,
