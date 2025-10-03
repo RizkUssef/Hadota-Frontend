@@ -13,13 +13,14 @@ import { useEffect, useRef } from "react";
 import DefaltChatWindow from "../DefaltChatWindow/DefaltChatWindow";
 import { getUserConversations } from "../../Redux/UserSlice";
 import echo from "../../echo";
+import { Skeleton } from "../ui/skeleton";
 
 export default function ChatWindow() {
   const { currentConversation } = useSelector(
     (state) => state.currentConversation
   );
   const { messages } = useSelector((state) => state?.messages);
-  console.log(messages);
+  // console.log(messages);
   const disp = useDispatch();
   const convId = currentConversation?.conversationId;
   useEffect(() => {
@@ -77,7 +78,7 @@ export default function ChatWindow() {
                 ) : currentConversation?.recipientUser.status == "busy" ? (
                   <div className="bg-orange-300 w-3 h-3 absolute right-1 rounded-full"></div>
                 ) : (
-                  ""
+                  <div className="bg-red-900 w-3 h-3 absolute right-1 rounded-full"></div>
                 )}
                 {currentConversation?.recipientUser.avatarUrl ? (
                   <img
@@ -93,7 +94,9 @@ export default function ChatWindow() {
                   />
                 )}
               </div>
-              <h1>{currentConversation?.recipientUser?.username}</h1>
+              <h1 className="capitalize">
+                {currentConversation?.recipientUser?.username}
+              </h1>
             </div>
             <div className="flex justify-between items-center space-x-7 text-light-main-icon dark:text-dark-main-icon">
               <Link to={"/"}>
@@ -107,19 +110,28 @@ export default function ChatWindow() {
               </Link>
             </div>
           </div>
-          <div
-            className="px-5 self-start w-full flex flex-col justify-start items-start h-full gap-2 p-2 overflow-scroll text-text-msg-light dark:text-text-msg-dark text-l"
-          >
-            {messages?.map((message) =>
-              message?.senderId === currentConversation?.senderId ? (
-                <div key={message.id} className="send-msg">
-                  <p>{message?.content}</p>
-                </div>
-              ) : (
-                <div key={message.id} className="recive-msg">
-                  <p>{message?.content}</p>
-                </div>
+          <div className="px-5 self-start w-full flex flex-col justify-start items-start h-full gap-2 p-2 overflow-scroll text-text-msg-light dark:text-text-msg-dark text-l">
+            {messages ? (
+              messages?.map((message) =>
+                message?.senderId === currentConversation?.senderId ? (
+                  <div key={message.id} className="send-msg">
+                    <p>{message?.content}</p>
+                  </div>
+                ) : (
+                  <div key={message.id} className="recive-msg">
+                    <p>{message?.content}</p>
+                  </div>
+                )
               )
+            ) : (
+              <>
+                <div className="send-msg">
+                  <Skeleton className="h-4 w-[200px] bg-amber-300" />
+                </div>
+                <div className="recive-msg">
+                  <Skeleton className="h-4 w-[200px]" />
+                </div>
+              </>
             )}
           </div>
           <div className="w-full px-5 py-3 pb-5">

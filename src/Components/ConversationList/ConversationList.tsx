@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import defImg from "../../assets/default.png";
 import { useDispatch, useSelector } from "react-redux";
@@ -9,19 +9,19 @@ import {
 import { RiChatNewFill } from "react-icons/ri";
 import { setCurrentConversation } from "../../Redux/CurrentConversationSlice";
 import { Skeleton } from "../ui/skeleton";
+import { isEmptyArray } from "formik";
 
 export default function ConversationList() {
   const { activeTab } = useSelector((state) => state.chat);
-  // const { messages } = useSelector((state) => state?.messages);
-  // console.log(messages);
 
   const disp = useDispatch();
   useEffect(() => {
     disp(getUserConversations());
   }, [disp]);
 
-  const { conversations, convLoading } = useSelector((state) => state.user);
-  console.log(convLoading);
+  const { conversations, convLoading,convError } = useSelector((state) => state.user);
+  // console.log(`loading ${convLoading}`);
+  // console.log(`error ${isEmptyArray(convError)}`);
 
   return (
     <>
@@ -37,7 +37,7 @@ export default function ConversationList() {
               placeholder="Search for Cahts"
             />
             <div className="flex flex-col justify-between items-center w-85 gap-5 overflow-x-hidden overflow-y-scroll">
-              {!convLoading ? (
+              {!convLoading && !isEmptyArray(convError) ? (
                 conversations?.data?.map((conv) =>
                   conv?.unreadMessageCount !== 0 ? (
                     <Link
@@ -56,7 +56,7 @@ export default function ConversationList() {
                             className="w-15 h-15 object-cover rounded-full"
                             src={`http://127.0.0.1:8000/storage/${conv?.recipientUser.avatarUrl}`}
                             alt="conv user"
-                          />
+                          />  
                         ) : (
                           <img
                             className="w-15 h-15 object-cover rounded-full"

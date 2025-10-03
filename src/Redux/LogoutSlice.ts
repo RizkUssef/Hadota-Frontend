@@ -15,14 +15,13 @@ import axiosInstance from "../Api/axiosInstance";
 export const logout = createAsyncThunk("logout", async () => {
   const res = await axiosInstance.post(`logout`);
   localStorage.removeItem("tkn");
-  
+
   return res.data;
 });
 
 const LogoutSlice = createSlice({
   name: "Logout",
   initialState: {
-    // currentConversation: null, // e.g., "groups", "blocked", etc.
     data: null,
     loading: false,
     error: null,
@@ -36,7 +35,6 @@ const LogoutSlice = createSlice({
       })
       .addCase(logout.fulfilled, (state, action) => {
         state.loading = false;
-        console.log("removing token...");
         state.data = action.payload;
       })
       .addCase(logout.rejected, (state, action) => {

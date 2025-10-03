@@ -15,7 +15,6 @@ import NewChat from "./Components/NewChat/NewChat";
 import NewGroup from "./Components/NewGroup/NewGroup";
 import EditProfile from "./Components/EditProfile/EditProfile";
 import Settings from "./Components/Settings/Settings";
-// import { ToastContainer } from "react-toastify";
 import Guard from "./Components/Guard/Guard";
 import ChatContainer from "./Components/ChatContainer/ChatContainer";
 import DefaltChatWindow from "./Components/DefaltChatWindow/DefaltChatWindow";
@@ -70,12 +69,6 @@ function App() {
     <React.Fragment>
       <Provider store={store}>
         <RouterProvider router={router} />
-        {/* <ToastContainer
-          position="top-center"
-          autoClose={3000}
-          hideProgressBar={true}
-          limit={1}
-        /> */}
         <Toaster
           closeButton
           position="top-center"

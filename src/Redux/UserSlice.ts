@@ -42,6 +42,7 @@ const UserSlice = createSlice({
     currentConversation: null,
     data: null,
     convLoading: false,
+    convError: null,
     loading: false,
     error: null,
     conversations: null,
@@ -99,7 +100,7 @@ const UserSlice = createSlice({
       })
       .addCase(getUserConversations.pending, (state) => {
         state.convLoading = true;
-        state.error = null;
+        state.convError = null;
       })
       .addCase(getUserConversations.fulfilled, (state, action) => {
         state.convLoading = false;
@@ -107,7 +108,7 @@ const UserSlice = createSlice({
       })
       .addCase(getUserConversations.rejected, (state, action) => {
         state.convLoading = false;
-        state.error = action.error.message;
+        state.convError = action.error.message;
       });
   },
 });
