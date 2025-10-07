@@ -14,6 +14,8 @@ import DefaltChatWindow from "../DefaltChatWindow/DefaltChatWindow";
 import { getUserConversations } from "../../Redux/UserSlice";
 import echo from "../../echo";
 import { Skeleton } from "../ui/skeleton";
+import CheckOnline from "../CheckOnline/CheckOnline";
+import MsgStatus from "../Shared/MsgStatus";
 
 export default function ChatWindow() {
   const { currentConversation } = useSelector(
@@ -114,12 +116,20 @@ export default function ChatWindow() {
             {messages ? (
               messages?.map((message) =>
                 message?.senderId === currentConversation?.senderId ? (
-                  <div key={message.id} className="send-msg">
+                  <div key={message.id} className="send-msg flex gap-5 justify-between ">
                     <p>{message?.content}</p>
+                    <span className="text-[10px] align-bottom self-end">
+                    <MsgStatus status={message?.messageStatus[0]?.status}/>
+                      {message?.createdAt}
+                    </span>
                   </div>
                 ) : (
-                  <div key={message.id} className="recive-msg">
+                  <div key={message.id} className="recive-msg flex gap-5 justify-between">
                     <p>{message?.content}</p>
+                    <span className="text-[10px] self-end align-bottom">
+                    <MsgStatus status={message?.messageStatus[0]?.status}/>
+                      {message?.createdAt}
+                    </span>
                   </div>
                 )
               )
