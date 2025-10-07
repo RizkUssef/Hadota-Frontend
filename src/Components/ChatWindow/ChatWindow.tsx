@@ -1,4 +1,3 @@
-import chat3 from "../../assets/chat3.png";
 import defImg from "../../assets/default.png";
 import { IoNotificationsOff, IoSend } from "react-icons/io5";
 import { BiSolidArchiveIn } from "react-icons/bi";
@@ -9,32 +8,36 @@ import * as Yup from "yup";
 import { useDynamicForm } from "../../Hooks/useDynamicForm";
 import { ErrorMessage, Field, Form, FormikProvider } from "formik";
 import { addMessage, getMessages } from "../../Redux/MessagesSlice";
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import DefaltChatWindow from "../DefaltChatWindow/DefaltChatWindow";
-import { getUserConversations } from "../../Redux/UserSlice";
 import echo from "../../echo";
 import { Skeleton } from "../ui/skeleton";
-import CheckOnline from "../CheckOnline/CheckOnline";
 import MsgStatus from "../Shared/MsgStatus";
+import { groupMessagesByDate } from "@/utils/GroupMessagesByDate";
 
 export default function ChatWindow() {
   const { currentConversation } = useSelector(
     (state) => state.currentConversation
   );
   const { messages } = useSelector((state) => state?.messages);
-  // console.log(messages);
   const disp = useDispatch();
   const convId = currentConversation?.conversationId;
+  // let groupedMessages = [];
   useEffect(() => {
+    if (!convId) return;
+
     disp(getMessages(convId));
-    disp(getUserConversations());
-    echo.channel("chat").listen("MessageSent", (event) => {
+    const channel = echo.channel("chat");
+
+    channel.listen("MessageSent", (event) => {
       disp(addMessage(event.message));
     });
     return () => {
       echo.leaveChannel("chat");
     };
-  }, [disp, convId]);
+  }, [disp, convId , messages]);
+  
+  const groupedMessages = groupMessagesByDate(messages ?? []);
 
   const fields = [
     {
@@ -113,36 +116,54 @@ export default function ChatWindow() {
             </div>
           </div>
           <div className="px-5 self-start w-full flex flex-col justify-start items-start h-full gap-2 p-2 overflow-scroll text-text-msg-light dark:text-text-msg-dark text-l">
-            {messages ? (
-              messages?.map((message) =>
-                message?.senderId === currentConversation?.senderId ? (
-                  <div key={message.id} className="send-msg flex gap-5 justify-between ">
-                    <p>{message?.content}</p>
-                    <span className="text-[10px] align-bottom self-end">
-                    <MsgStatus status={message?.messageStatus[0]?.status}/>
-                      {message?.createdAt}
-                    </span>
-                  </div>
-                ) : (
-                  <div key={message.id} className="recive-msg flex gap-5 justify-between">
-                    <p>{message?.content}</p>
-                    <span className="text-[10px] self-end align-bottom">
-                    <MsgStatus status={message?.messageStatus[0]?.status}/>
-                      {message?.createdAt}
-                    </span>
-                  </div>
-                )
-              )
-            ) : (
+            {groupedMessages.map((messages) => (
               <>
-                <div className="send-msg">
-                  <Skeleton className="h-4 w-[200px] bg-amber-300" />
-                </div>
-                <div className="recive-msg">
-                  <Skeleton className="h-4 w-[200px]" />
-                </div>
+                <p className="text-center text-sm px-2 py-1 rounded-lg self-center bg-light-card-bg dark:bg-dark-card-bg">
+                  {messages.date}
+                </p>
+                {messages ? (
+                  messages.messages?.map((message) => {
+                    return message?.senderId ===
+                      currentConversation?.senderId ? (
+                      <div
+                        key={message.id}
+                        className="send-msg flex flex-col gap-1 justify-between"
+                      >
+                        <p>{message?.content}</p>
+                        <span className="text-[10px] align-bottom self-end">
+                          <MsgStatus
+                            status={message?.messageStatus[0]?.status}
+                          />
+                          {message?.createdAt.time}
+                        </span>
+                      </div>
+                    ) : (
+                      <div
+                        key={message.id}
+                        className="recive-msg flex flex-col gap-1 justify-between"
+                      >
+                        <p>{message?.content}</p>
+                        <span className="text-[10px] self-end align-bottom">
+                          <MsgStatus
+                            status={message?.messageStatus[0]?.status}
+                          />
+                          {message?.createdAt.time}
+                        </span>
+                      </div>
+                    );
+                  })
+                ) : (
+                  <>
+                    <div className="send-msg">
+                      <Skeleton className="h-4 w-[200px] bg-amber-300" />
+                    </div>
+                    <div className="recive-msg">
+                      <Skeleton className="h-4 w-[200px]" />
+                    </div>
+                  </>
+                )}
               </>
-            )}
+            ))}
           </div>
           <div className="w-full px-5 py-3 pb-5">
             <FormikProvider value={formik}>

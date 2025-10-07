@@ -20,8 +20,6 @@ export default function ConversationList() {
   }, [disp]);
 
   const { conversations, convLoading,convError } = useSelector((state) => state.user);
-  // console.log(`loading ${convLoading}`);
-  // console.log(`error ${isEmptyArray(convError)}`);
 
   return (
     <>
