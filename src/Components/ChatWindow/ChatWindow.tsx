@@ -22,13 +22,10 @@ export default function ChatWindow() {
   const { messages } = useSelector((state) => state?.messages);
   const disp = useDispatch();
   const convId = currentConversation?.conversationId;
-  // let groupedMessages = [];
   useEffect(() => {
     if (!convId) return;
-
     disp(getMessages(convId));
     const channel = echo.channel("chat");
-
     channel.listen("MessageSent", (event) => {
       disp(addMessage(event.message));
     });
@@ -121,7 +118,7 @@ export default function ChatWindow() {
                 <p className="text-center text-sm px-2 py-1 rounded-lg self-center bg-light-card-bg dark:bg-dark-card-bg">
                   {messages.date}
                 </p>
-                {messages ? (
+                {messages? (
                   messages.messages?.map((message) => {
                     return message?.senderId ===
                       currentConversation?.senderId ? (

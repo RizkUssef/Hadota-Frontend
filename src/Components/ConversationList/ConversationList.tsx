@@ -91,6 +91,7 @@ export default function ConversationList() {
                       key={conv?.recipientUser.id}
                       to={`user/${conv?.recipientUser.id}`}
                       onClick={() => {
+                        
                         disp(setCurrentConversation(conv));
                         disp(getCurrentConversation(conv?.conversationId));
                       }}
