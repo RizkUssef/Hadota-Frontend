@@ -4,7 +4,6 @@ import deliveredMsg from "../../assets/delivered.svg";
 import sentMsg from "../../assets/sent.svg";
 
 const MsgStatus = ({status}) => {
-    console.log(status);
   switch (status) {
     case "sent":
       return (

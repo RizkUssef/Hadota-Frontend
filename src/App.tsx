@@ -21,6 +21,7 @@ import DefaltChatWindow from "./Components/DefaltChatWindow/DefaltChatWindow";
 import ChatWindow from "./Components/ChatWindow/ChatWindow";
 import ContactsList from "./Components/ContactsList/ContactsList";
 import { Toaster } from "sonner";
+import CheckOnline from "./Components/CheckOnline/CheckOnline";
 
 const router = createBrowserRouter([
   {
@@ -68,6 +69,7 @@ function App() {
   return (
     <React.Fragment>
       <Provider store={store}>
+      <CheckOnline/>
         <RouterProvider router={router} />
         <Toaster
           closeButton

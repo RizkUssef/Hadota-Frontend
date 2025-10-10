@@ -1,13 +1,22 @@
 import { setIsOnline } from "@/Redux/isOnlineSlice";
+import { getUser, getUserStatus } from "@/Redux/UserSlice";
 import { useEffect } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import echo from "@/echo";
+import axiosInstance from "@/Api/axiosInstance";
 
 export function useUserStatus() {
   const disp = useDispatch();
+
   useEffect(() => {
+    disp(getUser());
     disp(setIsOnline(navigator.onLine));
-    const handleOnline = () => disp(setIsOnline(true));
-    const handleOffline = () => disp(setIsOnline(false));
+    const handleOnline = () => {
+      disp(setIsOnline(true));
+    };
+    const handleOffline = () => {
+      disp(setIsOnline(false));
+    };
 
     window.addEventListener("online", handleOnline);
     window.addEventListener("offline", handleOffline);

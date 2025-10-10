@@ -12,6 +12,14 @@ const echo = new Echo({
   cluster: "mt1",
   forceTLS: false,
   enabledTransports: ["ws"], // no polling
+  authEndpoint: "http://127.0.0.1:8000/broadcasting/auth",
+  withCredentials: true,
+  auth: {
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("tkn")}`, // if you use JWT/Sanctum token
+      // Accept: "application/json",
+    },
+  },
 });
 
 export default echo;

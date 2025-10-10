@@ -19,7 +19,9 @@ export default function ConversationList() {
     disp(getUserConversations());
   }, [disp]);
 
-  const { conversations, convLoading,convError } = useSelector((state) => state.user);
+  const { conversations, convLoading, convError } = useSelector(
+    (state) => state.user
+  );
 
   return (
     <>
@@ -54,7 +56,7 @@ export default function ConversationList() {
                             className="w-15 h-15 object-cover rounded-full"
                             src={`http://127.0.0.1:8000/storage/${conv?.recipientUser.avatarUrl}`}
                             alt="conv user"
-                          />  
+                          />
                         ) : (
                           <img
                             className="w-15 h-15 object-cover rounded-full"
@@ -76,11 +78,11 @@ export default function ConversationList() {
                             <p className="dark:bg-dark-unread-msg-bg text-light-bg bg-light-main-icon rounded-full w-6 h-6 text-center pt-1 dark:text-dark-bg">
                               {conv?.unreadMessageCount}
                             </p>
-                            <p>
-                              {conv?.unreadMessageCount !== 0
-                                ? "unseen"
-                                : "seen"}
-                            </p>
+                            {conv?.unreadMessageCount !== 0 ? (
+                              <p>unseen</p>
+                            ) : (
+                              <p>seen</p>
+                            )}
                           </div>
                         </div>
                       </div>
@@ -91,7 +93,6 @@ export default function ConversationList() {
                       key={conv?.recipientUser.id}
                       to={`user/${conv?.recipientUser.id}`}
                       onClick={() => {
-                        
                         disp(setCurrentConversation(conv));
                         disp(getCurrentConversation(conv?.conversationId));
                       }}

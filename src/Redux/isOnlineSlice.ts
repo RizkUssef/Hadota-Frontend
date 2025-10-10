@@ -1,9 +1,9 @@
-import { createSlice } from "@reduxjs/toolkit";
+import {  createSlice } from "@reduxjs/toolkit";
 
 const isOnlineSlice = createSlice({
   name: "online",
   initialState: {
-    isOnline: null,
+    isOnline: navigator.onLine,
   },
   reducers: {
     setIsOnline: (state, action) => {
