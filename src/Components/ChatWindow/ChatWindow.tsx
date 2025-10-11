@@ -8,21 +8,24 @@ import * as Yup from "yup";
 import { useDynamicForm } from "../../Hooks/useDynamicForm";
 import { ErrorMessage, Field, Form, FormikProvider } from "formik";
 import { addMessage, getMessages } from "../../Redux/MessagesSlice";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import DefaltChatWindow from "../DefaltChatWindow/DefaltChatWindow";
 import echo from "../../echo";
 import { Skeleton } from "../ui/skeleton";
 import MsgStatus from "../Shared/MsgStatus";
 import { groupMessagesByDate } from "@/utils/GroupMessagesByDate";
+import RecipientUserStatus from "../Shared/RecipientUserStatus";
 
 export default function ChatWindow() {
   const { currentConversation } = useSelector(
     (state) => state.currentConversation
   );
+  const [recipientUserStatus, setRecipientUserStatus] = useState(currentConversation?.recipientUser?.status);
   const { messages } = useSelector((state) => state?.messages);
   const disp = useDispatch();
   const convId = currentConversation?.conversationId;
   useEffect(() => {
+    setRecipientUserStatus(currentConversation?.recipientUser?.status);
     disp(getMessages(convId));
     const channel = echo.channel("chat");
     channel.listen("MessageSent", (event) => {
@@ -32,7 +35,7 @@ export default function ChatWindow() {
     return () => {
       echo.leaveChannel("chat");
     };
-  }, [convId]);
+  }, [convId, currentConversation]);
 
   const groupedMessages = groupMessagesByDate(messages ?? []);
 
@@ -75,13 +78,13 @@ export default function ChatWindow() {
           <div className="flex justify-between items-center w-full px-5 py-3 bg-light-card-bg dark:bg-dark-card-bg  rounded-tr-4xl rounded-tl-4xl font-main text-unread-msg text-2xl">
             <div className="flex justify-between gap-3 items-center">
               <div className="relative">
-                {currentConversation?.recipientUser.status == "online" ? (
+                {recipientUserStatus == "online" ? (
                   <div className="bg-green-500 w-3 h-3 absolute right-1 rounded-full"></div>
-                ) : currentConversation?.recipientUser.status == "busy" ? (
+                ) : recipientUserStatus == "busy" ? (
                   <div className="bg-orange-300 w-3 h-3 absolute right-1 rounded-full"></div>
-                ) : (
+                ) : recipientUserStatus == "offline" ? (
                   <div className="bg-red-900 w-3 h-3 absolute right-1 rounded-full"></div>
-                )}
+                ):""}
                 {currentConversation?.recipientUser.avatarUrl ? (
                   <img
                     className="w-15 h-15 object-cover rounded-full"
